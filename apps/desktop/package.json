@@ -15,7 +15,7 @@
     "win": { "target": [{ "target": "nsis", "arch": ["x64"] }] },
     "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "createDesktopShortcut": true },
     "mac": { "target": "dmg" },
-    "linux": { "target": "AppImage", "category": "Education" }
+    "linux": { "target": ["AppImage", "rpm"], "category": "Education" }
   },
   "devDependencies": { "electron": "^33.0.0", "electron-builder": "^25.0.0" }
 }

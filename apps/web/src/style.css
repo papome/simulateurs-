@@ -1,0 +1,9 @@
+:root { color-scheme: dark; font-family: system-ui, sans-serif; background: #14171c; color: #e6e9ee; }
+body { margin: 0; }
+main { max-width: 640px; margin: 48px auto; padding: 0 16px; }
+.sub { color: #9aa4b2; }
+ul { list-style: none; padding: 0; }
+li { display: flex; justify-content: space-between; padding: 10px 12px; border-bottom: 1px solid #262b33; }
+small { color: #7b8594; }
+b { font-weight: 600; font-size: 13px; }
+b.not-implemented { color: #e0a458; } b.partial { color: #6fb1ff; } b.implemented { color: #5fd38d; }

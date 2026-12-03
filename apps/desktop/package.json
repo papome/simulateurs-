@@ -1,0 +1,21 @@
+{
+  "name": "circuitlab-desktop",
+  "version": "0.1.0",
+  "description": "CircuitLab - simulateur de circuits électroniques",
+  "author": "CircuitLab <circuitlab@example.com>",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --publish never"
+  },
+  "build": {
+    "appId": "local.circuitlab",
+    "productName": "CircuitLab",
+    "files": ["main.cjs", { "from": "../web/dist", "to": "web" }],
+    "win": { "target": [{ "target": "nsis", "arch": ["x64"] }] },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "createDesktopShortcut": true },
+    "mac": { "target": "dmg" },
+    "linux": { "target": "AppImage", "category": "Education" }
+  },
+  "devDependencies": { "electron": "^33.0.0", "electron-builder": "^25.0.0" }
+}

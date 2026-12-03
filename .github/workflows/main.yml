@@ -16,6 +16,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
+      - name: Outils RPM (Fedora)
+        if: matrix.os == 'ubuntu-latest'
+        run: sudo apt-get update && sudo apt-get install -y rpm
       - run: npm install
       - run: npm run verify
       - run: npm install
@@ -29,6 +32,7 @@ jobs:
             apps/desktop/dist/*.exe
             apps/desktop/dist/*.dmg
             apps/desktop/dist/*.AppImage
+            apps/desktop/dist/*.rpm
       - uses: softprops/action-gh-release@v2
         if: startsWith(github.ref, 'refs/tags/v')
         with:
@@ -36,3 +40,4 @@ jobs:
             apps/desktop/dist/*.exe
             apps/desktop/dist/*.dmg
             apps/desktop/dist/*.AppImage
+            apps/desktop/dist/*.rpm
